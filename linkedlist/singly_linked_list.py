@@ -1,10 +1,12 @@
 from utils import is_number
 
+
 class Node:
 
     def __init__(self, data):
         self.data = data
         self.next = None
+
 
 class LinkedList:
     def __init__(self):
@@ -103,11 +105,6 @@ class LinkedList:
         while current_node:
             print(f"data = {current_node.data}, next = {current_node.next}")
             current_node = current_node.next
-
-    def tra(self):
-        while self.head:
-            print(f"data = {self.head.data}, next = {self.head.next}")
-            self.head = self.head.next
 
     def insert_at(self, index, data):
 
@@ -240,16 +237,16 @@ class LinkedList:
 
     def in_place_reverse(self):
 
-        behind = None
+        prev = None
         current = self.head
 
         while current:
-            temp = current.next
-            current.next = behind
-            behind = current
-            current = temp
+            next = current.next
+            current.next = prev
+            prev = current
+            current = next
 
-        self.head = behind
+        self.head = prev
 
     def get_middle(self):
 
@@ -268,4 +265,50 @@ class LinkedList:
 
         return slow
 
+    def add_middle(self, data):
 
+        node = Node(data)
+
+        if self.head is None:
+            self.head = node
+            return
+
+        slow = self.head
+        fast = self.head
+
+        while fast and fast.next:
+            fast = fast.next
+            fast = fast.next
+
+            if fast:
+                slow = slow.next
+
+        node.next = slow.next
+        slow.next = node
+
+    def get_nth_from_end(self, n):
+
+        if self.head is None:
+            raise ValueError("list is empty")
+
+        slow = self.head
+        fast = self.head
+        fast_step = 0
+        slow_step = 0
+        while fast:
+            for _ in range(n):
+                fast = fast.next
+                fast_step = fast_step + 1
+                if fast is None:
+                    break
+
+            if fast_step < n:
+                raise ValueError("index out of range")
+            
+            for _ in range(fast_step-slow_step):
+                slow = slow.next
+                slow_step = slow_step + 1
+
+            
+
+        return slow
